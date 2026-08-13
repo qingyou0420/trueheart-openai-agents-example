@@ -6,16 +6,25 @@ build-backend = "setuptools.build_meta"
 name = "trueheart-openai-agents-example"
 version = "0.1.0"
 description = "Host-owned TrueHeart memory for the OpenAI Agents SDK"
+readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "qingyou0420" }]
 dependencies = [
   "openai-agents>=0.20,<0.21",
   "trueheart-core==0.1.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/qingyou0420/trueheart-openai-agents-example"
+Source = "https://github.com/qingyou0420/trueheart-openai-agents-example"
+Issues = "https://github.com/qingyou0420/trueheart-openai-agents-example/issues"
+Security = "https://github.com/qingyou0420/trueheart-openai-agents-example/security/policy"
+
 [project.optional-dependencies]
 dev = [
+  "build>=1.2,<2",
   "mypy>=1.15,<2",
   "pytest>=8,<9",
   "ruff>=0.11,<1",
