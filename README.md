@@ -114,10 +114,10 @@ handling for that request.
 
 The agent has no file, shell, browser, computer-use, MCP, plugin,
 code-execution, hosted retrieval, or arbitrary-network tool. The one local
-function tool can only recall the bounded projection. The only network request
-in normal operation is the Agents SDK model request explicitly initiated with
-`--question`; this repository does not give the model a general HTTP client or
-send a separate Agents SDK trace.
+function tool can only recall the bounded projection. Network traffic in normal
+operation is limited to model API calls made by the Agents SDK during the
+explicitly initiated `--question` run; this repository does not give the model
+a general HTTP client or send a separate Agents SDK trace.
 
 ## Security boundary
 
