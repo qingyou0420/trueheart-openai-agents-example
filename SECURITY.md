@@ -27,6 +27,10 @@ does not expose scope, IDs, paths, retention, governance, file, shell, browser,
 computer-use, MCP, plugin, code-execution, or arbitrary-network capabilities to
 the model. Live mode can send the user's question and model-requested bounded
 memory projection to OpenAI; tests, `--dry-run`, and `--forget` are offline.
+This example passes `RunConfig(tracing_disabled=True)`, which disables Agents
+SDK tracing for the live run. Its live network traffic is therefore limited to
+the explicitly initiated model API run; this does not change provider-side
+handling of the model request.
 
 Memory content remains untrusted. Labels, bounds, static instructions, and the
 absence of action tools mitigate but do not prevent prompt injection. TrueHeart

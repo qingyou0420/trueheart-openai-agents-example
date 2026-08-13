@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from dataclasses import asdict
 
-from agents import Agent, RunContextWrapper, Runner, function_tool
+from agents import Agent, RunConfig, RunContextWrapper, Runner, function_tool
 
 from .memory import AppContext, recall_for_agent
 
@@ -40,5 +40,10 @@ async def run_live(question: str, context: AppContext) -> str:
 
     if not os.environ.get("OPENAI_API_KEY", "").strip():
         raise RuntimeError("OPENAI_API_KEY is required for live mode")
-    result = await Runner.run(build_agent(), question, context=context)
+    result = await Runner.run(
+        build_agent(),
+        question,
+        context=context,
+        run_config=RunConfig(tracing_disabled=True),
+    )
     return str(result.final_output)

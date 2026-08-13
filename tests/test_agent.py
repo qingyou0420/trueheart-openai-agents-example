@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from agents import FunctionTool
+from agents import FunctionTool, RunConfig
 from agents.tool_context import ToolContext
 
 import trueheart_agents_example.agent as agent_module
@@ -105,21 +105,22 @@ def test_run_live_rejects_absent_or_blank_key_before_runner(
         asyncio.run(run_live("Synthetic question?", context))
 
 
-def test_run_live_passes_host_context_and_returns_only_final_output(
+def test_run_live_passes_host_context_disables_tracing_and_returns_final_output(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ) -> None:
     context = build_demo_context(tmp_path / "live-boundary.db")
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-test-placeholder")
-    calls: list[tuple[object, str, object]] = []
+    calls: list[tuple[object, str, object, object | None]] = []
 
     async def fake_run(
         starting_agent: object,
         input: str,
         *,
         context: object,
+        run_config: object | None = None,
     ) -> object:
-        calls.append((starting_agent, input, context))
+        calls.append((starting_agent, input, context, run_config))
         return SimpleNamespace(final_output="synthetic answer")
 
     monkeypatch.setattr(agent_module.Runner, "run", fake_run)
@@ -128,5 +129,7 @@ def test_run_live_passes_host_context_and_returns_only_final_output(
 
     assert output == "synthetic answer"
     assert len(calls) == 1
-    assert calls[0][1:] == ("Synthetic question?", context)
+    assert calls[0][1:3] == ("Synthetic question?", context)
     assert calls[0][0].tools == [recall_memory]
+    assert isinstance(calls[0][3], RunConfig)
+    assert calls[0][3].tracing_disabled is True

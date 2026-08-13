@@ -104,13 +104,20 @@ service, as described by the official
 [OpenAI API authentication guidance](https://developers.openai.com/api/reference/overview#authentication).
 Never commit `.env` files or credentials.
 
+This example passes `RunConfig(tracing_disabled=True)` to `Runner.run`, so
+Agents SDK tracing is disabled for this live run. Within this example, live
+network traffic is limited to the model API run explicitly initiated with
+`--question`; disabling SDK tracing does not change the model provider's data
+handling for that request.
+
 ## Tool boundary
 
 The agent has no file, shell, browser, computer-use, MCP, plugin,
 code-execution, hosted retrieval, or arbitrary-network tool. The one local
 function tool can only recall the bounded projection. The only network request
 in normal operation is the Agents SDK model request explicitly initiated with
-`--question`; this repository does not give the model a general HTTP client.
+`--question`; this repository does not give the model a general HTTP client or
+send a separate Agents SDK trace.
 
 ## Security boundary
 
